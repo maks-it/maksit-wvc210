@@ -8,7 +8,11 @@ public class AppInfoTests {
   public void Credits_and_email_are_maksit() {
     Assert.Equal("MaksIT", AppInfo.Brand);
     Assert.Equal("Maksym Sadovnychyy", AppInfo.Credits);
-    Assert.Equal("maksym.sadovnychyy@gmail.com", AppInfo.Email);
+    Assert.Equal("info@maks-it.com", AppInfo.Info.Address);
+    Assert.Equal("privacy@maks-it.com", AppInfo.Privacy.Address);
+    Assert.Equal("security@maks-it.com", AppInfo.Security.Address);
+    Assert.Equal("support@maks-it.com", AppInfo.Support.Address);
+    Assert.Equal("mailto:info@maks-it.com", AppInfo.Info.Uri);
   }
 
   [Fact]
@@ -21,6 +25,6 @@ public class AppInfoTests {
   [Fact]
   public void ReadVersion_uses_assembly_informational_version() {
     var version = AppInfo.ReadVersion(typeof(AppInfo).Assembly);
-    Assert.StartsWith("1.2.1", version);
+    Assert.StartsWith("1.3.0", version);
   }
 }

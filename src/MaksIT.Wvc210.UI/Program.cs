@@ -1,27 +1,51 @@
-using System;
 using Avalonia;
+using Avalonia.Threading;
+using MaksIT.Wvc210.UI.Dialogs;
 
 
 namespace MaksIT.Wvc210.UI;
 
-sealed class Program
-{
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
-    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-    // yet and stuff might break.
-    [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+sealed class Program {
+  [STAThread]
+  public static void Main(string[] args) {
+    AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandled;
+    TaskScheduler.UnobservedTaskException += OnUnobservedTask;
+    try {
+      BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
+    catch (Exception ex) {
+      ErrorDialog.ReportBlocking(ex);
+    }
+  }
 
-    // Avalonia configuration, don't remove; also used by visual designer.
-    // Linux: X11/XWayland. Avalonia 12.1.2 native Wayland still hangs on GNOME's
-    // xdg_toplevel.configure(0, 0) and never maps a window (GNOME app icon).
-    public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
-            .UsePlatformDetect()
+  // Linux: X11/XWayland. Avalonia 12.1.2 native Wayland still hangs on GNOME's
+  // xdg_toplevel.configure(0, 0) and never maps a window (GNOME app icon).
+  public static AppBuilder BuildAvaloniaApp() =>
+    AppBuilder.Configure<App>()
+      .UsePlatformDetect()
 #if DEBUG
-            .WithDeveloperTools()
+      .WithDeveloperTools()
 #endif
-            .WithInterFont()
-            .LogToTrace();
+      .WithInterFont()
+      .LogToTrace()
+      .AfterSetup(_ => Dispatcher.UIThread.UnhandledException += OnDispatcherUnhandled);
+
+  private static void OnDispatcherUnhandled(object? sender, DispatcherUnhandledExceptionEventArgs e) {
+    e.Handled = true;
+    ErrorDialog.Report(e.Exception);
+  }
+
+  private static void OnDomainUnhandled(object? sender, UnhandledExceptionEventArgs e) {
+    if (e.ExceptionObject is not Exception ex)
+      return;
+    if (e.IsTerminating)
+      ErrorDialog.ReportBlocking(ex);
+    else
+      ErrorDialog.Report(ex);
+  }
+
+  private static void OnUnobservedTask(object? sender, UnobservedTaskExceptionEventArgs e) {
+    e.SetObserved();
+    ErrorDialog.Report(e.Exception);
+  }
 }

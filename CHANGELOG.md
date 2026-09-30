@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-09-30
+
+### Added
+
+- Unhandled exceptions open a copyable dialog (version, OS, exception, and stack) and write the same text under `%AppData%/MaksIT/WVC210/logs`. UI-thread, process, and unobserved task failures are covered. A crash before the main window still shows the dialog.
+
+### Changed
+
+- About lists role mailboxes instead of a personal address: info@maks-it.com, privacy@maks-it.com, security@maks-it.com, and support@maks-it.com.
+- Synced RepoUtils Platform plugins `CollectCoverage`, `ContainerEngineProbe`, and `DiscoverPackageArtifacts`. Unused Npm plugins are no longer vendored. The Windows setup bundle uses `WixToolset.Util` so the desktop-shortcut search runs as the user.
+
+### Fixed
+
+- Windows setup keeps a desktop shortcut that is already there when the checkbox is left off, and removes a second `.lnk` (including the `(2)` copy) before creating the icon. The shortcut component id is stable for the product, so a major upgrade does not leave two icons. Burn searches HKCU as the user and passes that result in, because a per-machine execute sequence runs as SYSTEM.
+
 ## [1.2.1] - 2026-09-01
 
 ### Fixed

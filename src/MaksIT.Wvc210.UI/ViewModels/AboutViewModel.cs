@@ -10,14 +10,20 @@ public partial class AboutViewModel : ViewModelBase {
   public string Brand => AppInfo.Brand;
   public string Version { get; } = AppInfo.ReadVersion();
   public string Credits => AppInfo.Credits;
-  public string Email => AppInfo.Email;
+  public AppContact InfoContact => AppInfo.Info;
+  public AppContact PrivacyContact => AppInfo.Privacy;
+  public AppContact SecurityContact => AppInfo.Security;
+  public AppContact SupportContact => AppInfo.Support;
   public string Copyright => AppInfo.Copyright;
   public string License => AppInfo.License;
   public string Summary => AppInfo.Summary;
 
   [RelayCommand]
-  private void OpenEmail() =>
-    ExternalApps.OpenUrl(AppInfo.EmailUri);
+  private void OpenContact(string? uri) {
+    if (string.IsNullOrWhiteSpace(uri))
+      return;
+    ExternalApps.OpenUrl(uri);
+  }
 
   [RelayCommand]
   private void OpenSite() =>

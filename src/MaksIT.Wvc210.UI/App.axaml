@@ -123,6 +123,14 @@
             <Setter Property="Foreground" Value="{StaticResource HighlightBrush}" />
         </Style>
 
+        <Style Selector="TextBox.error-dump">
+            <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Ubuntu Mono, monospace" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Background" Value="{StaticResource BgAppBrush}" />
+            <Setter Property="Foreground" Value="#E8F4FC" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+
         <Style Selector="TextBlock.hint">
             <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
             <Setter Property="FontSize" Value="12" />

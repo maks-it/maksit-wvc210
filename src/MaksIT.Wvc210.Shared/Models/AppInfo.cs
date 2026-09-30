@@ -3,12 +3,20 @@ using System.Reflection;
 
 namespace MaksIT.Wvc210.Shared;
 
+
+public readonly record struct AppContact(string Role, string Address) {
+  public string Uri => "mailto:" + Address;
+}
+
+
 public static class AppInfo {
   public const string Brand = "MaksIT";
   public const string ProductName = "MaksIT.Wvc210";
   public const string Credits = "Maksym Sadovnychyy";
-  public const string Email = "maksym.sadovnychyy@gmail.com";
-  public const string EmailUri = "mailto:maksym.sadovnychyy@gmail.com";
+  public static readonly AppContact Info = new("Info", "info@maks-it.com");
+  public static readonly AppContact Privacy = new("Privacy", "privacy@maks-it.com");
+  public static readonly AppContact Security = new("Security", "security@maks-it.com");
+  public static readonly AppContact Support = new("Support", "support@maks-it.com");
   public const string SiteUri = "https://maks-it.com";
   public static string Copyright =>
     $"Copyright {DateTime.UtcNow.Year} Maksym Sadovnychyy (MAKS-IT)";
@@ -25,7 +33,7 @@ public static class AppInfo {
 
     var version = asm.GetName().Version;
     if (version is null)
-      return "1.2.1";
+      return "1.3.0";
     return $"{version.Major}.{version.Minor}.{version.Build}";
   }
 }
