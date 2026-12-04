@@ -62,7 +62,29 @@
       "runtimeIdentifier": "win-x64",
       "installScope": "perMachine",
       "iconPath": "..\\..\\..\\src\\MaksIT.Wvc210.UI\\Assets\\icon.ico",
-      "exeNamePattern": "maksit-wvc210-{version}.exe"
+      "exeNamePattern": "maksit-wvc210-{version}.exe",
+      "requiredPublishFiles": [
+        "MaksIT.Wvc210.Client.dll",
+        "MaksIT.Wvc210.Shared.dll"
+      ]
+    },
+    {
+      "name": "MsixPack",
+      "stageLabel": "build",
+      "enabled": true,
+      "packageName": "MAKS-IT.Wvc210",
+      "publisher": "CN=FCC8C0E7-6D5F-4028-B8EE-903B88C0C8F9",
+      "publisherDisplayName": "MaksIT",
+      "displayName": "WVC210",
+      "description": "Cisco WVC210 camera desktop UI",
+      "executableName": "MaksIT.Wvc210.UI.exe",
+      "runtimeIdentifier": "win-x64",
+      "iconPath": "..\\..\\..\\src\\MaksIT.Wvc210.UI\\Assets\\icon.png",
+      "msixNamePattern": "maksit-wvc210-{version}.msix",
+      "requiredPublishFiles": [
+        "MaksIT.Wvc210.Client.dll",
+        "MaksIT.Wvc210.Shared.dll"
+      ]
     },
     {
       "name": "StageLinuxLibVlc",
@@ -137,7 +159,8 @@
       "excludePatterns": [
         "*.zip",
         "*.exe",
-        "*.flatpak"
+        "*.flatpak",
+        "*.msix"
       ]
     }
   ],
@@ -145,3 +168,5 @@
   "repoUtilsSecrets": "RepoUtilsSecrets",
   "vaultRepoUtilsApplication": "Shared"
 }
+
+
