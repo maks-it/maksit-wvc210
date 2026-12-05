@@ -8,6 +8,11 @@ namespace MaksIT.Wvc210.UI.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
     private readonly CameraClient _client = new();
+    private string? _whatsNewSeen;
+
+    public bool SettingsExisted { get; }
+
+    public string? WhatsNewSeenVersion => _whatsNewSeen;
 
     [ObservableProperty] private string _host = "";
     [ObservableProperty] private string _httpPort = "80";
@@ -32,7 +37,9 @@ public partial class MainViewModel : ViewModelBase
         Live = new LiveViewModel(_client, TalkSettings);
         Setup = new SetupViewModel(_client, TalkSettings);
         StatusPage = new StatusViewModel(_client);
+        SettingsExisted = File.Exists(SettingsStore.FilePath);
         var settings = SettingsStore.Load();
+        _whatsNewSeen = settings.WhatsNewSeenVersion;
         Host = settings.Host;
         HttpPort = settings.HttpPort.ToString();
         RtspPort = settings.RtspPort.ToString();
@@ -164,6 +171,15 @@ public partial class MainViewModel : ViewModelBase
             _ = StatusPage.RefreshAsync();
     }
 
+    public void RememberWhatsNew(string version)
+    {
+        if (string.Equals(_whatsNewSeen, version, StringComparison.Ordinal))
+            return;
+
+        _whatsNewSeen = version;
+        Persist();
+    }
+
     public void Shutdown()
     {
         Persist();
@@ -192,7 +208,8 @@ public partial class MainViewModel : ViewModelBase
             LiveStream = Live.SelectedStream.Kind.ToString(),
             DayNight = Live.SelectedDayNight.Mode.ToString(),
             UserHome = Live.UserHome,
-            Presets = Live.ExportPresets()
+            Presets = Live.ExportPresets(),
+            WhatsNewSeenVersion = _whatsNewSeen
         });
     }
 }

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-05
+
+### Changed
+
+- Bump shared desktop deps; patch release.
+
+
 ## [1.3.0] - 2026-09-30
 
 ### Added
@@ -28,7 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Flatpak AppStream version is the same shared release version as zip and MSI (`DotNetReleaseVersion` from the UI csproj / `Directory.Build.props`), so `flatpak info` matches the bundle file name.
 - Linux Flatpak GNOME app icon uses X11/XWayland (`UsePlatformDetect` only). Avalonia 12.1.2 native Wayland still hangs on GNOME `xdg_toplevel.configure(0, 0)` (empty glass thumbnail). `--socket=x11` remains required; `--socket=wayland` is unused until that is fixed. Desktop and icons are copied with `share/.` so they land in `/app/share` (not nested `/app/share/share`, which Flatpak does not export).
 - AppStream metadata for Flathub lives in `data/` (`com.maks_it.wvc210.metainfo.xml`, desktop file). The from-source Flatpak manifest is `flatpak/com.maks_it.wvc210.yml`. GitHub `.flatpak` sideload stays a separate pack.
-- Flatpak application id is lowercase `com.maks_it.wvc210` (GNOME icon lookup). Uninstall the old `com.maks_it.Wvc210` id before installing a new bundle. ASF/RTSP use a product custom plugin `StageLinuxLibVlc` (not FlatpakPack): it copies Debian `libvlc.so.5`, unversioned `libvlc.so`, plugins, `libidn.so.12`, and Debian `libavcodec`/`libavutil` (Freedesktop 24.08 `libavcodec.so.61` is missing `avcodec_get_supported_config`, so MPEG-4 never decoded). Host VLC on the Linux laptop is not visible to Flatpak. Linux MPEG uses `--no-xlib` and media `:vout=vmem`. Debian VLC has no live555, so Linux RTSP plays the camera’s ASF URL (same MPEG-4). `--reset-plugins-cache` is not passed — `/app` is read-only and made `libvlc_new` fail.
+- Flatpak application id is lowercase `com.maks_it.wvc210` (GNOME icon lookup). Uninstall the old `com.maks_it.Wvc210` id before installing a new bundle. ASF/RTSP use a product custom plugin `StageLinuxLibVlc` (not FlatpakPack): it copies Debian `libvlc.so.5`, unversioned `libvlc.so`, plugins, `libidn.so.12`, and Debian `libavcodec`/`libavutil` (Freedesktop 24.08 `libavcodec.so.61` is missing `avcodec_get_supported_config`, so MPEG-4 never decoded). Host VLC on the Linux laptop is not visible to Flatpak. Linux MPEG uses `--no-xlib` and media `:vout=vmem`. Debian VLC has no live555, so Linux RTSP plays the camera's ASF URL (same MPEG-4). `--reset-plugins-cache` is not passed - `/app` is read-only and made `libvlc_new` fail.
 - **Go**, **Patrol**, and **User home** use camera `preset=move` again. 1.2.0 sent stored X,Y as `position=` click offsets, so patrol did not reach the saved poses.
 - AppData still keeps occupancy and last X,Y. On connect, NVRAM is written only when those slots are empty (camera reboot); an intact camera is left alone. **Save** still uses `preset=set`; **Delete** clears that slot and updates the patrol sequence in the same write.
 
@@ -48,7 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Live **Patrol** toggles a loop through occupied presets at the camera `PatrolInterval` (5–60 s, default 8 s). Pad, Go, Home, or Auto-pan stops it.
+- Live **Patrol** toggles a loop through occupied presets at the camera `PatrolInterval` (5-60 s, default 8 s). Pad, Go, Home, or Auto-pan stops it.
 - Each preset row has **Delete**, enabled when the slot is occupied: `preset=all` name, PTZ `PresetNPosition` coordinates (not blank / `0,0` / `-1,-1`), or a successful **Save** if the camera omits the name.
 
 ### Changed
@@ -70,11 +77,12 @@ Initial release: desktop operator UI for a single **Cisco WVC210** on the LAN (H
 ### Added
 
 - **Avalonia UI (`MaksIT.Wvc210.UI`):** Windows and Linux host with Live / Setup / Status, connection bar, **About** (MaksIT, Maksym Sadovnychyy, version), and AppData settings (`MaksIT.Wvc210`; legacy `Wvc210Control` still loaded).
-- **Live view:** stream dropdown — **ASF MPEG-4 + audio in-process** (bundled libVLC, no VLC install; frames drawn on the Avalonia image so click-to-center works without a native overlay), RTSP-TCP, MJPEG (no audio), snapshots. PTZ pad / WASD. **Day/night:** Auto watches live brightness (hysteresis + 2.5s dwell) and switches **black & white** (`VIDEO` `color=5`) when the scene stays dark; Day/Night force color or B/W. WVC210 has no IR lamp or light-sensor CGI. Live **Audio** shows the camera operation (simplex listen / talk, half duplex, full duplex) and its capabilities; Operation is set in Setup. The vendor OCX JPEG mux is not offered.
+- **Live view:** stream dropdown - **ASF MPEG-4 + audio in-process** (bundled libVLC, no VLC install; frames drawn on the Avalonia image so click-to-center works without a native overlay), RTSP-TCP, MJPEG (no audio), snapshots. PTZ pad / WASD. **Day/night:** Auto watches live brightness (hysteresis + 2.5s dwell) and switches **black & white** (`VIDEO` `color=5`) when the scene stays dark; Day/Night force color or B/W. WVC210 has no IR lamp or light-sensor CGI. Live **Audio** shows the camera operation (simplex listen / talk, half duplex, full duplex) and its capabilities; Operation is set in Setup. The vendor OCX JPEG mux is not offered.
 - **Setup:** camera CGI catalog (device, network, wireless, video, users, audio) without Internet Explorer.
 - **Talkback:** G.711 from a local microphone (Windows NAudio / Linux capture) when Speaker out is on and Operation allows talk. **Speaker test** and **Speak** share one talk CGI POST for the Live session (quiet keepalive when idle). Simplex listen disables speak. Simplex talk mutes live listen. Half duplex mutes listen while Speak or speaker CGI is held. Full duplex keeps ASF/RTSP audio up. Later tests only switch beeps on the same socket. Leaving Live closes it.
 - **Status:** firmware dump and device summary.
 - **Client / Shared:** CGI, streams, G.711 talkback, G.726 listen decode, WaveOut PCM playback on Windows, models, and `appsettings.json` seed defaults.
 - **Tests:** unit coverage for PTZ click map, G.711, G.726, audio operation CGI, and Sercomm base64 (no live camera). **xunit.v3** + Microsoft Testing Platform; RepoUtils test engine rewrites README coverage badges.
 - Community RepoUtils (`utils/`), Apache 2.0 hygiene, and target **net10.0**.
+
 

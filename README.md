@@ -1,13 +1,13 @@
 # MaksIT.Wvc210
 
-![Line Coverage](https://img.shields.io/badge/Line%20Coverage-19.6%25-orange)
-![Branch Coverage](https://img.shields.io/badge/Branch%20Coverage-27.2%25-yellow)
-![Method Coverage](https://img.shields.io/badge/Method%20Coverage-21.8%25-yellow)
+![Line Coverage](https://img.shields.io/badge/Line%20Coverage-21.9%25-yellow)
+![Branch Coverage](https://img.shields.io/badge/Branch%20Coverage-29.8%25-yellow)
+![Method Coverage](https://img.shields.io/badge/Method%20Coverage-25%25-yellow)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
-![License](https://img.shields.io/badge/License-Apache%202.0-blue)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE.md)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-0078D6)
 
-Desktop console for the **Cisco WVC210** IP camera. Native Avalonia app on Windows and Linux: live MJPEG, PTZ, setup pages, talkback, and status — without the vendor ActiveX UI.
+Desktop console for the **Cisco WVC210** IP camera. Native Avalonia app on Windows and Linux: live MJPEG, PTZ, setup pages, talkback, and status - without the vendor ActiveX UI.
 
 See [LICENSE.md](LICENSE.md) (Apache 2.0). Changes: [CHANGELOG.md](CHANGELOG.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -17,11 +17,11 @@ If you find this project useful, please consider supporting its development:
 
 ## Highlights
 
-- **Live view** — MJPEG and OCX-style JPEG frames in-process
-- **PTZ** — pan/tilt steps from the live pane
-- **Setup** — camera CGI catalog (users, network, video) without Internet Explorer
-- **Talkback** — G.711 from a local microphone (Windows NAudio / Linux capture)
-- **Status** — firmware dump and device summary
+- **Live view** - MJPEG and OCX-style JPEG frames in-process
+- **PTZ** - pan/tilt steps from the live pane
+- **Setup** - camera CGI catalog (users, network, video) without Internet Explorer
+- **Talkback** - G.711 from a local microphone (Windows NAudio / Linux capture)
+- **Status** - firmware dump and device summary
 
 ## Requirements
 
@@ -105,6 +105,6 @@ This is a desktop operator UI for **one camera model**. It is not a NVR, ONVIF s
 
 ## License
 
-Apache 2.0 — see [LICENSE.md](LICENSE.md).
+Apache 2.0 - see [LICENSE.md](LICENSE.md).
 
 © Maksym Sadovnychyy (MAKS-IT)

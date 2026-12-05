@@ -88,6 +88,7 @@
                             Content="Setup" Command="{Binding ShowSetupCommand}" />
                     <Button Classes="nav" Classes.selected="{Binding IsStatusSelected}"
                             Content="Status" Command="{Binding ShowStatusCommand}" />
+                    <Button Classes="nav" Content="Logs" Click="OnLogsClick" />
                     <Button Classes="nav" Content="About" Click="OnAboutClick" />
                 </StackPanel>
             </DockPanel>

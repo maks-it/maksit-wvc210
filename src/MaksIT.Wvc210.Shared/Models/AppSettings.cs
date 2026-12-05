@@ -15,4 +15,5 @@ public sealed class AppSettings
     public string DayNight { get; set; } = nameof(DayNightMode.Auto);
     public string UserHome { get; set; } = "";
     public List<SavedPreset> Presets { get; set; } = [];
+    public string? WhatsNewSeenVersion { get; set; }
 }

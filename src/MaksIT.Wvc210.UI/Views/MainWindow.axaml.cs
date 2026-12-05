@@ -10,6 +10,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Opened += async (_, _) =>
+        {
+            if (DataContext is MainViewModel vm)
+                await WhatsNewWindow.ShowIfNeededAsync(this, vm);
+        };
         Closing += (_, _) =>
         {
             if (DataContext is MainViewModel vm)
@@ -19,11 +24,12 @@ public partial class MainWindow : Window
 
     private async void OnAboutClick(object? sender, RoutedEventArgs e)
     {
-        var about = new AboutWindow
-        {
-            DataContext = new AboutViewModel()
-        };
-        await about.ShowDialog(this);
+        await AboutWindow.ShowAsync(this);
+    }
+
+    private async void OnLogsClick(object? sender, RoutedEventArgs e)
+    {
+        await LogWindow.ShowAsync(this);
     }
 
     private async void OnKeyDown(object? sender, KeyEventArgs e)
