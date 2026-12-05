@@ -1,3 +1,4 @@
+using System.Reflection;
 using MaksIT.Wvc210.Shared;
 
 
@@ -24,7 +25,11 @@ public class AppInfoTests {
 
   [Fact]
   public void ReadVersion_uses_assembly_informational_version() {
-    var version = AppInfo.ReadVersion(typeof(AppInfo).Assembly);
-    Assert.StartsWith("1.3.0", version);
+    var assembly = typeof(AppInfo).Assembly;
+    var informational = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+      ?? throw new InvalidOperationException("AssemblyInformationalVersionAttribute missing.");
+    var expected = informational.Split('+', 2)[0];
+    var version = AppInfo.ReadVersion(assembly);
+    Assert.Equal(expected, version.Split('+', 2)[0]);
   }
 }
