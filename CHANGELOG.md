@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-08
+
+### Changed
+
+- Sync RepoUtils 2.0 catalog schema (secretProviders, registry catalogs, BGP subnet+hostOctet).
+
+
 ## [1.3.2] - 2026-12-05
 
 ### Changed
@@ -91,6 +98,7 @@ Initial release: desktop operator UI for a single **Cisco WVC210** on the LAN (H
 - **Client / Shared:** CGI, streams, G.711 talkback, G.726 listen decode, WaveOut PCM playback on Windows, models, and `appsettings.json` seed defaults.
 - **Tests:** unit coverage for PTZ click map, G.711, G.726, audio operation CGI, and Sercomm base64 (no live camera). **xunit.v3** + Microsoft Testing Platform; RepoUtils test engine rewrites README coverage badges.
 - Community RepoUtils (`utils/`), Apache 2.0 hygiene, and target **net10.0**.
+
 
 
 
