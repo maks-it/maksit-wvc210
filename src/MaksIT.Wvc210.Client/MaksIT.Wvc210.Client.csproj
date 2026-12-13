@@ -16,10 +16,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MaksIT.Core" Version="1.6.15" />
-    <PackageReference Include="MaksIT.Results" Version="2.1.1" />
+    <PackageReference Include="MaksIT.Core" Version="1.6.19" />
+    <PackageReference Include="MaksIT.Results" Version="2.1.5" />
     <PackageReference Include="NAudio" Version="2.2.1" />
   </ItemGroup>
 
 </Project>
+
 
